@@ -14,12 +14,14 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldColors
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.modifier.modifierLocalProvider
@@ -57,7 +59,7 @@ fun BusinessCard(name: String, modifier: Modifier = Modifier) {
         Column(modifier=Modifier.fillMaxWidth(1f).fillMaxHeight(.95f),Arrangement.Center,Alignment.CenterHorizontally) {
 
             Image(
-                modifier=Modifier.fillMaxWidth(.4f).fillMaxHeight(.15f).background(Color(28,37,65)),
+                modifier=Modifier.fillMaxWidth(.4f).fillMaxHeight(.15f).clip(RoundedCornerShape(5.dp)).background(Color(28,37,65)),
                 painter = painterResource(R.drawable.android_logo),
                 contentDescription = "Android Logo",
                 contentScale = ContentScale.Fit
@@ -79,23 +81,65 @@ fun BusinessCard(name: String, modifier: Modifier = Modifier) {
 
         }
 
-        Column(modifier=Modifier.fillMaxWidth(1f).fillMaxHeight(1f),Arrangement.Bottom,Alignment.CenterHorizontally) {
-            Column(modifier=Modifier.fillMaxWidth(1f),Arrangement.Center,Alignment.CenterHorizontally) {
-                Row (modifier=Modifier.fillMaxWidth(.9f), Arrangement.SpaceAround){
+        Column(modifier=Modifier.fillMaxWidth(1f).fillMaxHeight(.95f),Arrangement.Bottom,Alignment.Start) {
+            Column(modifier=Modifier.fillMaxWidth(),Arrangement.Bottom,Alignment.CenterHorizontally) {
+                Row (modifier=Modifier.fillMaxWidth(.85f), Arrangement.Absolute.SpaceBetween,Alignment.CenterVertically){
                     Image(
-                        modifier=Modifier.fillMaxWidth(.2f).fillMaxHeight(.05f).background(Color(28,37,65)),
+                        modifier=Modifier.fillMaxWidth(.1f).fillMaxHeight(.03f).clip(RoundedCornerShape(5.dp)).background(Color(28,37,65)),
                         painter = painterResource(R.drawable.email),
                         contentDescription = "Android Logo",
                         contentScale = ContentScale.Fit
                     )
-                    Text(
-                        modifier = Modifier.padding(top = 0.dp,bottom=6.dp),
-                        text = "Praveen G V",
-                        textAlign = TextAlign.Start,
-                        fontSize = 28.sp,
+                    Row(modifier=Modifier.fillMaxWidth(.95f)) {
+                        Text(
+                            modifier = Modifier.padding(top = 2.dp,bottom=6.dp),
+                            text = "gvpraveen1812@gmail.com",
+                            textAlign = TextAlign.Start,
+                            fontSize = 18.sp,
 
-                    )
+                            )
+                    }
+
                 }
+                Row (modifier=Modifier.fillMaxWidth(.85f), Arrangement.Absolute.SpaceBetween,Alignment.CenterVertically){
+                    Image(
+                        modifier=Modifier.fillMaxWidth(.1f).fillMaxHeight(.03f).clip(RoundedCornerShape(5.dp)).background(Color(28,37,65)),
+                        painter = painterResource(R.drawable.phone),
+                        contentDescription = "Phone Logo",
+                        contentScale = ContentScale.Fit
+                    )
+                    Row(modifier=Modifier.fillMaxWidth(.95f)) {
+                        Text(
+                            modifier = Modifier.padding(top = 2.dp,bottom=6.dp),
+                            text = "6382214911",
+                            textAlign = TextAlign.Start,
+                            fontSize = 18.sp,
+
+                            )
+                    }
+                    
+                }
+                Row (modifier=Modifier.fillMaxWidth(.85f), Arrangement.Absolute.SpaceBetween,Alignment.CenterVertically){
+                Image(
+                    modifier=Modifier.fillMaxWidth(.1f).fillMaxHeight(.03f).clip(RoundedCornerShape(5.dp)).background(Color(28,37,65)),
+                    painter = painterResource(R.drawable.at_email),
+                    contentDescription = "Android Logo",
+                    contentScale = ContentScale.Fit
+                )
+                    Row(modifier=Modifier.fillMaxWidth(.95f)) {
+                        Text(
+                            modifier = Modifier.padding(top = 2.dp,bottom=6.dp),
+                            text = "praveen_g_v",
+                            textAlign = TextAlign.Start,
+                            fontSize = 18.sp,
+
+                            )
+                    }
+
+            }
+
+
+
 
 
 
